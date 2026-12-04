@@ -72,6 +72,7 @@ const cardImage = `${absolute(card.image)}?v=${cardVersion}`;
          em Workers não injeta o script sozinha, então ele vai aqui; a CSP libera só este arquivo (#55).
          O token é público por natureza: identifica o site, não uma pessoa. -->
     {!preview && <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: '831beb0259ae49268aca96287454432b' })}></script>}
+    {!preview && <script defer src="https://benchmark.symbiose.si/_ph/ph.js" data-app="pontape" crossorigin="anonymous"></script>}
   </head>
   <body data-strip={stripContext === 'none' && !preview ? 'off' : undefined}>
     <IconSprite />

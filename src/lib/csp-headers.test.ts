@@ -64,18 +64,20 @@ describe('CSP dos HTML gerados', () => {
     }
   });
 
-  it('libera só o arquivo do contador da Cloudflare, e nenhuma outra origem (#55)', () => {
+  it('libera só os arquivos exatos de analytics sem cookie, e nenhuma outra origem (#55)', () => {
     const directory = mkdtempSync(join(tmpdir(), 'vidanova-csp-'));
     try {
       writeFileSync(join(directory, 'index.html'), '<script>window.a = 1;</script>');
       writeFileSync(join(directory, '_headers'), template);
       expect(run('generate', directory).status).toBe(0);
       const headers = readFileSync(join(directory, '_headers'), 'utf8');
-      expect(headers).toContain("script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/ 'sha256-");
-      expect(headers).toContain("connect-src 'self' https://cloudflareinsights.com;");
+      expect(headers).toContain("script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/ https://benchmark.symbiose.si/_ph/ph.js 'sha256-");
+      expect(headers).toContain("connect-src 'self' https://cloudflareinsights.com https://eu.i.posthog.com;");
       expect(run('verify', directory).status).toBe(0);
 
       writeFileSync(join(directory, '_headers'), template.replace("script-src 'self'", "script-src 'self' https://static.cloudflareinsights.com"));
+      expect(run('generate', directory).status).not.toBe(0);
+      writeFileSync(join(directory, '_headers'), template.replace("script-src 'self'", "script-src 'self' https://benchmark.symbiose.si"));
       expect(run('generate', directory).status).not.toBe(0);
       writeFileSync(join(directory, '_headers'), template.replace("script-src 'self'", "script-src 'self' https://exemplo.com/x.js"));
       expect(run('generate', directory).status).not.toBe(0);
