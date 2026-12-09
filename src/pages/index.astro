@@ -41,7 +41,7 @@ const gargalo = bottleneckHref('');
   </div>
   <!-- The end of the home (F38): what the staircase is, in one line, for whoever scrolled past the
        step's text, and the three things anyone can do from here. -->
-  <section class="fecho" aria-labelledby="fecho-title">
+  <section class="fecho" aria-labelledby="fecho-title" data-reveal>
     <div class="fecho-inner">
       <p class="fecho-line" id="fecho-title">Cada degrau é um passo de quem quer mudar de vida, da escolha ao trabalho. <em>Escolha um degrau pra ler o passo e ver se já funciona.</em></p>
       <div class="fecho-actions">
@@ -53,4 +53,5 @@ const gargalo = bottleneckHref('');
   </section>
   <FichaPeca />
 </BaseLayout>
-<script>import '../scripts/home';</script>
+<script>import '../scripts/home';
+import '../scripts/reveal';</script>

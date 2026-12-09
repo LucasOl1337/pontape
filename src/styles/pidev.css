@@ -1,0 +1,34 @@
+/* Estilo pi.dev aplicado ao PontaPé (12/2026). Regras do guia: títulos em serifa itálica apertada, rótulos e botões
+   em mono maiúscula, borda de 1px, raio 0, papel milimetrado quase invisível, um só easing, movimento desligado com
+   prefers-reduced-motion. Botões, cabeçalho, faixa e rodapé estão no site.css; aqui ficam o papel, os links,
+   o movimento e o celular. Nenhuma cor nova: tudo vem de palettes.css. */
+
+/* Papel milimetrado: células de 20 px, linha mais forte a cada 100 px */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:conic-gradient(from 90deg at 1px 1px, transparent 90deg, rgba(var(--ink-rgb),.035) 0) 0 0/20px 20px, conic-gradient(from 90deg at 1px 1px, transparent 90deg, rgba(var(--ink-rgb),.06) 0) 0 0/100px 100px;
+}
+@media print{ body::before{ display:none } }
+
+.book-title{ font-style:italic }
+
+/* Links com sublinhado atenuado, código com borda de acento */
+a{ text-decoration-color:rgba(var(--ink-rgb),.38); transition:text-decoration-color .14s var(--ease) }
+a:hover{ text-decoration-color:currentColor }
+code{ padding:0 .4em; border:1px solid rgba(var(--accent-rgb),.18); background:rgba(var(--accent-rgb),.05) }
+.chat-open-btn::before{ content:"[ " }
+.chat-open-btn::after{ content:" ]" }
+
+/* Entrar na tela: fade curto. Sem movimento reduzido e com JS; o script marca .is-in */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{ opacity:0; transform:translateY(1rem); transition:opacity .6s var(--ease), transform .6s var(--ease) }
+  .js [data-reveal].is-in{ opacity:1; transform:none }
+}
+@media (prefers-reduced-motion:reduce){ *, ::before, ::after{ animation:none !important; transition:none !important } }
+
+/* Celular: mono é larga, então o botão aperta o espaçamento e o cabeçalho perde os colchetes */
+@media (max-width:599px){
+  .btn{ gap:.3em; padding:.5rem .45rem; letter-spacing:.04em; font-size:.72rem }
+  .panel-nav .btn, .fecho-actions .btn{ padding:.55rem .45rem; font-size:.72rem }
+  .chat-open-btn::before, .chat-open-btn::after{ content:none }
+}
