@@ -34,7 +34,7 @@
 .al-quiet:hover{ background:var(--paper-3); color:var(--ink) }
 .al-danger{ border-color:var(--status-bottleneck); color:var(--status-bottleneck) }
 .al-danger:hover{ background:var(--status-bottleneck); color:var(--paper) }
-.al-wake, .al-msg, .al-say{ max-width:40rem; margin-top:var(--space-4); padding:.7rem .85rem; border-left:3px solid var(--accent); background:var(--paper-2); font:400 var(--t-small)/1.5 var(--font-sans) }
+.al-wake, .al-msg{ max-width:40rem; margin-top:var(--space-4); padding:.7rem .85rem; border-left:3px solid var(--accent); background:var(--paper-2); font:400 var(--t-small)/1.5 var(--font-sans) }
 .al-msg[data-kind="error"]{ border-left-color:var(--status-bottleneck) }
 .al-msg[data-kind="ok"]{ border-left-color:var(--status-live) }
 .al-legal{ font:400 var(--t-small)/1.5 var(--font-sans) }
@@ -48,9 +48,6 @@
 .al-facts{ display:grid; gap:.4rem; margin-top:var(--space-3); font:400 var(--t-small)/1.5 var(--font-sans) }
 .al-facts dt{ font-weight:700 }
 .al-facts dd{ margin:0; color:var(--ink-2) }
-.al-sources{ display:grid; gap:.3rem; margin:var(--space-3) 0 var(--space-4); font:400 var(--t-small)/1.4 var(--font-sans) }
-.al-sources a{ font-weight:700; overflow-wrap:anywhere }
-.al-others{ display:grid; gap:.5rem; margin-top:var(--space-4) }
 .al-done{ border-color:var(--status-live) }
 .al-list{ display:grid; margin-top:var(--space-6); border-top:2px solid var(--ink); max-width:46rem }
 .al-don{ display:grid; gap:.4rem; padding:var(--space-4) 0; border-bottom:1px solid var(--rule); font:400 var(--t-ui)/1.45 var(--font-sans) }

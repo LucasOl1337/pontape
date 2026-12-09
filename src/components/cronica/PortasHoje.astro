@@ -1,5 +1,6 @@
 ---
 import Icon from '../site/Icon.astro';
+import LogoMark from '../site/LogoMark.astro';
 import type { IconName } from '../site/icon-names';
 import { ALIMENTA, DISTRIBUTORS } from '../../data/alimenta/rede';
 import { CONSTRUIR } from '../../data/site/cadernos';
@@ -26,6 +27,7 @@ const doors: { icon: IconName; title: string; text: string; state: string; live:
 ];
 ---
 <section class="hoje" id={HOME_IDS.comecar} aria-labelledby="hoje-title">
+  <LogoMark />
   <p class="kicker">PontaPé · caridade inteligente</p>
   <h1 id="hoje-title" class="hoje-title">Doação que chega a quem pode mudar de vida, <em>com tudo à vista.</em></h1>
   <p class="hoje-state"><Icon name="check-circle" /><span><strong>Funcionando hoje:</strong> a Rede Alimenta, que liga quem tem comida sobrando a {DISTRIBUTORS.length} distribuidores com fonte pública, com AI e <a href={ALIMENTA.painel}>painel aberto</a>. O atendimento a pessoas e a doação em dinheiro são os próximos passos.</span></p>
@@ -44,23 +46,40 @@ const doors: { icon: IconName; title: string; text: string; state: string; live:
 </section>
 
 <style>
-  .hoje{ max-width:var(--page); margin:0 auto; padding:var(--space-8) var(--gutter) var(--space-12) }
-  .hoje-title{ max-width:22ch; margin-top:var(--space-3); font:500 clamp(2rem, 1.5rem + 2.4vw, 3.4rem)/1.08 var(--font-display); letter-spacing:-.02em; text-wrap:balance }
+  /* Estilo pi.dev (12/2026): topo centralizado, título itálico apertado, rótulos em mono, cartões de
+     borda fina e raio 0. A cor, a serifa e o texto são do PontaPé. */
+  .hoje{ max-width:var(--page); margin:0 auto; padding:clamp(1.25rem, 3.2 * var(--svh), 2.75rem) var(--gutter) var(--space-12); text-align:center }
+  .hoje > :global(.logo-mark){ width:40px; height:auto; margin:0 auto var(--space-2) }
+  .hoje .kicker{ justify-content:center; font-family:var(--font-label); font-weight:400; font-size:.75rem; letter-spacing:.14em }
+  .hoje-title{ max-width:17em; margin:var(--space-2) auto 0; font:italic 500 clamp(2.1rem, 1.35rem + 2.6vw, 3.4rem)/1.02 var(--font-display); letter-spacing:-.025em; text-wrap:balance }
   .hoje-title em{ font-style:italic; color:var(--accent) }
-  .hoje-state{ display:flex; gap:.55rem; align-items:flex-start; max-width:46rem; margin-top:var(--space-4); font:400 var(--t-ui)/1.5 var(--font-sans) }
-  .hoje-state .icon{ flex:none; width:1.3rem; height:1.3rem; margin-top:.15rem; color:var(--status-building) }
-  .doors-today{ display:grid; gap:var(--space-4); margin-top:var(--space-8) }
+  .hoje-state{ max-width:46rem; margin:var(--space-3) auto 0; font:400 1.15rem/1.45 var(--font-serif); letter-spacing:-.01em; text-wrap:balance }
+  .hoje-state strong{ font-weight:600 }
+  .hoje-state :global(.icon){ display:inline-block; width:1.1rem; height:1.1rem; margin:0 .45rem 0 0; vertical-align:-.17em; color:var(--status-building) }
+  .doors-today{ display:grid; gap:var(--space-4); margin-top:var(--space-6); text-align:left }
   @media (min-width:700px){ .doors-today{ grid-template-columns:1fr 1fr } }
   @media (min-width:1100px){ .doors-today{ grid-template-columns:repeat(4, 1fr) } }
-  .door-today{ display:flex; flex-direction:column; gap:.45rem; padding:var(--space-4); border:2px solid var(--ink); background:var(--paper) }
-  .door-today-icon{ flex:none; width:1.8rem; height:1.8rem; color:var(--accent) }
-  .door-today h3{ font:600 var(--t-card)/1.2 var(--font-serif) }
-  .door-today-state{ display:flex; gap:.4rem; align-items:center; font:700 var(--t-small)/1.3 var(--font-sans) }
-  .door-today-state .icon{ flex:none; width:1.1rem; height:1.1rem }
+  .door-today{ display:flex; flex-direction:column; gap:.5rem; padding:var(--space-4) var(--space-4) var(--space-3); border:1px solid var(--line-strong); background:var(--paper); transition:border-color .14s var(--ease), transform .14s var(--ease) }
+  .door-today:hover{ border-color:var(--accent) }
+  .door-today-icon{ flex:none; width:1.6rem; height:1.6rem; color:var(--accent); stroke-width:1.6 }
+  .door-today h3{ font:italic 500 1.4rem/1.1 var(--font-display); letter-spacing:-.02em }
+  .door-today-state{ display:flex; gap:.4rem; align-items:center; font:400 .6875rem/1.35 var(--font-label); letter-spacing:.08em; text-transform:uppercase }
+  .door-today-state .icon{ flex:none; width:1rem; height:1rem }
   .door-today--live .door-today-state{ color:var(--success) }
   .door-today:not(.door-today--live) .door-today-state{ color:var(--status-building) }
-  .door-today-text{ font:400 var(--t-ui)/1.45 var(--font-sans); color:var(--ink-2) }
+  .door-today-text{ font:400 1.0625rem/1.45 var(--font-serif); color:var(--ink-2) }
   .door-today-links{ display:grid; gap:.1rem; margin-top:auto }
-  .door-today-links a{ display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font:700 var(--t-ui)/1.25 var(--font-sans) }
-  .door-today-links .icon{ flex:none; width:1rem; height:1rem }
+  .door-today-links a{ display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font:400 .75rem/1.3 var(--font-label); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; color:var(--ink) }
+  .door-today-links a:hover{ color:var(--accent) }
+  .door-today-links .icon{ flex:none; width:.95rem; height:.95rem; transition:transform .14s var(--ease) }
+  .door-today-links a:hover .icon{ transform:translateX(3px) }
+  @media (prefers-reduced-motion:no-preference){
+    .hoje > :global(*){ animation:hoje-rise .8s var(--ease) both }
+    .hoje > :global(.logo-mark){ animation-delay:0ms }
+    .hoje > :global(.kicker){ animation-delay:70ms }
+    .hoje > :global(.hoje-title){ animation-delay:140ms }
+    .hoje > :global(.hoje-state){ animation-delay:230ms }
+    .hoje > :global(.doors-today){ animation-delay:320ms }
+  }
+  @keyframes hoje-rise{ from{ opacity:0; transform:translateY(.7rem); filter:blur(5px) } to{ opacity:1; transform:none; filter:blur(0) } }
 </style>

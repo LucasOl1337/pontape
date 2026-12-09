@@ -36,29 +36,25 @@ main:focus{ outline:none }
 /* ---------- Type ---------- */
 .kicker{
   display:flex; flex-wrap:wrap; gap:.25rem .9rem; align-items:baseline;
-  font:700 var(--t-label)/1.3 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+  font:400 .75rem/1.3 var(--font-label); letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
 }
-.kicker-num{ color:var(--ink) }
-.deck{ font:400 var(--t-deck)/1.45 var(--font-serif); color:var(--ink) }
 .prose{ max-width:var(--measure) }
 .prose p + p, .prose-p + .prose-p{ margin-top:1em }
-.dropcap::first-letter{
-  float:left; margin:.06em .12em -.1em 0; font:500 4.6em/.8 var(--font-display); color:var(--accent);
-}
-.chapter-title, .capa-title{ font-family:var(--font-display); font-weight:500; letter-spacing:-.02em; text-wrap:balance }
-.chapter-title em, .capa-title em{ font-style:italic; color:var(--accent) }
 .mono{ font-family:var(--font-mono) }
 
 /* ---------- Buttons and links ---------- */
 .btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:48px;
-  padding:.7rem 1.2rem; border:2px solid var(--ink); background:transparent; color:var(--ink);
-  font:700 1rem/1.2 var(--font-sans); text-decoration:none; cursor:pointer;
-  transition:background .15s, color .15s;
+  display:inline-flex; align-items:center; justify-content:center; gap:.5em; min-height:44px;
+  padding:.55rem 1rem; border:1px solid var(--line-strong); border-radius:0; background:rgba(var(--ink-rgb), .015); color:var(--ink);
+  font:400 .78rem/1.25 var(--font-label); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; cursor:pointer;
+  transition:border-color .14s var(--ease), background-color .14s var(--ease), color .14s var(--ease);
 }
-.btn:hover{ background:var(--ink); color:var(--paper) }
+.btn::before{ content:"[" }
+.btn::after{ content:"]" }
+.btn::before, .btn::after{ opacity:.6 }
+.btn:hover{ background:rgba(var(--ink-rgb), .045); border-color:var(--accent) }
 .btn .icon{ width:1.1em; height:1.1em }
-.btn--ink{ background:var(--ink); color:var(--paper) }
+.btn--ink{ background:var(--ink); border-color:var(--ink); color:var(--paper) }
 .btn--ink:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper) }
 .btn:disabled{ opacity:.55; cursor:progress }
 /* Without JS the share button has nothing to do. */
@@ -75,8 +71,8 @@ main:focus{ outline:none }
 /* ---------- Seals (module state) ---------- */
 .badge{
   display:inline-flex; align-items:center; gap:.3rem; padding:.22rem .5rem; white-space:nowrap;
-  border:1.5px solid currentColor; border-radius:2px;
-  font:700 .75rem/1.1 var(--font-sans); letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid currentColor; border-radius:0;
+  font:400 .6875rem/1.1 var(--font-label); letter-spacing:.08em; text-transform:uppercase;
 }
 .badge .icon{ width:1.05em; height:1.05em; stroke-width:2.4 }
 .badge--live{ color:var(--status-live) }
@@ -86,40 +82,43 @@ main:focus{ outline:none }
 .module-id{ font:700 .8125rem/1 var(--font-sans); letter-spacing:.06em; color:var(--ink-2) }
 
 /* ---------- Status strip and header ---------- */
-.status-strip{ background:var(--ink); color:var(--paper) }
+.status-strip{ background:var(--paper-2); color:var(--ink); border-bottom:1px solid var(--rule) }
 [data-strip="off"]{ --strip-h:0px }
 .status-strip-inner{
   max-width:var(--page); margin:auto; padding:.5rem var(--gutter);
-  display:flex; flex-wrap:wrap; gap:.15rem .6rem; font:400 var(--t-small)/1.4 var(--font-sans);
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.15rem .6rem; text-align:center; font:italic 400 1.0625rem/1.4 var(--font-serif);
 }
-.status-strip strong{ font-weight:700; color:var(--inverse-accent); text-transform:uppercase; letter-spacing:.08em; font-size:.8125rem; align-self:center }
-.status-strip a{ font-weight:700 }
-.status-strip a:hover{ color:var(--inverse-accent) }
+.status-strip strong{ font:400 .6875rem/1.3 var(--font-label); font-style:normal; color:var(--accent); text-transform:uppercase; letter-spacing:.12em; align-self:center; white-space:nowrap }
+.status-strip a{ color:var(--accent); display:inline-block; padding:.75rem 0; margin:-.75rem 0 }
+.status-strip a:hover{ color:var(--ink) }
 /* F44: on a dark background the blue ring had 2,36:1; the light one has 9,35:1 (plano 1.7). */
-.status-strip :focus-visible, .site-footer :focus-visible{ outline-color:var(--focus-on-dark) }
-.status-strip--preview{ background:var(--accent) }
-.status-strip--preview strong{ color:var(--paper) }
+.site-footer :focus-visible{ outline-color:var(--focus-on-dark) }
+.status-strip--preview{ background:var(--accent); color:var(--paper) }
+.status-strip--preview :is(strong, a){ color:var(--paper) }
 .strip-preview ~ :is(.strip-context, .strip-example)::before{ content:"·"; margin:0 .5rem }
-.status-strip strong{ white-space:nowrap }
 /* On a phone the three pieces run as one sentence: two lines instead of three (F31). */
 @media (max-width:599px){
   .status-strip-inner{ display:block; padding-top:.45rem; padding-bottom:.45rem; font-size:.875rem; line-height:1.45 }
   .status-strip strong{ margin-right:.35rem; font-size:.75rem }
   .status-strip a{ margin-left:.2rem; white-space:nowrap }
 }
-.status-strip a{ display:inline-block; padding:.75rem 0; margin:-.75rem 0 }
 
-.site-header{ position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--rule) }
+.site-header{ position:sticky; top:0; z-index:50; background:linear-gradient(var(--paper), var(--paper-2)); border-bottom:1px solid var(--line-strong) }
 .site-header-inner{ max-width:var(--page); margin:auto; padding:0 var(--gutter); height:var(--header-h); display:flex; align-items:center; gap:var(--space-3) }
 /* 44 px of height to tap, the size of the other targets; the mark and the name stay where they are. */
 .logo{ display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin-right:auto; text-decoration:none; font:500 1.5rem/1 var(--font-display); letter-spacing:-.01em }
 .logo-mark{ width:32px; height:27px; color:var(--ink) }
-.site-nav ul{ display:flex; gap:var(--space-6) }
-.site-nav a{ display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font:700 .875rem/1 var(--font-sans); letter-spacing:.04em; text-decoration:none; padding:.5rem 0; border-bottom:2px solid transparent }
+.site-nav ul{ display:flex; gap:clamp(.9rem, 1.9vw, 1.9rem) }
+.site-nav a{ display:inline-flex; align-items:center; gap:.4rem; min-height:44px; font:400 .7rem/1 var(--font-label); letter-spacing:.07em; text-transform:uppercase; text-decoration:none; padding:.5rem 0; border-bottom:1px solid transparent; color:rgba(var(--ink-rgb), .78) }
 .site-nav a:hover, .site-nav a[aria-current]{ border-bottom-color:var(--accent); color:var(--ink) }
+@media (min-width:1100px){
+  .site-nav a{ font-size:.75rem; letter-spacing:.1em }
+  .site-header-inner{ display:grid; grid-template-columns:1fr auto 1fr }
+  .site-header-inner > .chat-open-btn{ justify-self:end }
+}
 .icon-btn{
   display:inline-flex; align-items:center; gap:.4rem; min-width:44px; min-height:44px; justify-content:center; padding:0 .6rem;
-  border:1.5px solid var(--ink); background:transparent; cursor:pointer; font:700 .9375rem/1 var(--font-sans);
+  border:1px solid var(--ink); border-radius:0; background:transparent; cursor:pointer; font:400 .75rem/1 var(--font-label); letter-spacing:.12em; text-transform:uppercase;
 }
 .icon-btn[aria-pressed="true"]{ background:var(--ink); color:var(--paper) }
 .menu-btn{ display:none }
@@ -128,24 +127,26 @@ main:focus{ outline:none }
 /* The Rede Alimenta header (F44, plano 2.3): the service name with its own mark and the way back. */
 .logo--service .icon{ width:28px; height:28px; color:var(--accent) }
 .logo--service > span{ display:grid; gap:.15rem; font-size:1.3rem }
-.logo--service small{ font:400 .75rem/1 var(--font-sans); color:var(--ink-2) }
+.logo--service small{ font:400 .625rem/1 var(--font-label); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2) }
 .nav-back a{ color:var(--accent) }
 .read-progress{ position:absolute; left:0; bottom:-1px; height:3px; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--read, 0)) }
 @media (max-width:959px){
   .menu-btn{ display:inline-flex }
   .site-nav{
     display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper);
-    border-bottom:2px solid var(--ink); padding:var(--space-2) var(--gutter) var(--space-6);
+    border-bottom:1px solid var(--line-strong); padding:var(--space-2) var(--gutter) var(--space-6);
   }
   .menu-open .site-nav{ display:block }
   .site-nav ul{ flex-direction:column; gap:0 }
-  .site-nav a{ display:flex; padding:.95rem 0; font:500 1.5rem/1.1 var(--font-display); letter-spacing:0; border-bottom:1px solid var(--rule) }
+  .site-nav a{ display:flex; justify-content:space-between; padding:.95rem 0; font-size:.9rem; letter-spacing:.1em; color:var(--ink); border-bottom:1px solid var(--rule) }
+  .site-nav a::after{ content:"→"; color:var(--ink-2) }
+  .site-nav .nav-back a::after{ content:none }
 }
 
 /* ---------- The front: one screen, the staircase is the page ---------- */
 body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutter)) }
 .front{ position:relative; display:grid; grid-template-rows:1fr auto; grid-template-columns:minmax(0, 1fr) }
-.public-metrics{ font:500 .8125rem/1.25 var(--font-sans); color:var(--ink-2); text-wrap:balance }
+.public-metrics{ font:400 .6875rem/1.5 var(--font-label); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); text-wrap:balance }
 .public-metrics small{ font:inherit }
 .front > .public-metrics{ padding:0 var(--gutter); text-align:center }
 @media (max-width:1179.98px), (max-height:559.98px){
@@ -157,7 +158,8 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .stage, .panels, .panel{ min-width:0 }
 .stage{ position:relative; --num-size:clamp(1.2rem, 3.2 * var(--cqh), 1.9rem); --name-size:clamp(.72rem, 1.7 * var(--cqh), .95rem); --label-pad:.5rem;
   --label-h:calc(var(--label-pad) + var(--num-size) + .1rem + 1.1 * var(--name-size) + .5rem); --rail-h:clamp(1.8rem, 4 * var(--cqh), 2.6rem); --head:max(31 * var(--cqh), 12.5rem); --u:calc((100 * var(--cqh) - var(--label-h) - var(--rail-h) - var(--head)) / (var(--n) - 1)) }
-.stage-title{ font:500 clamp(2.2rem, 7 * var(--cqh), 4.6rem)/1.02 var(--font-display); letter-spacing:-.025em; text-wrap:balance }
+.stage-title{ font:italic 500 clamp(2rem, 3.4vw, 3.1rem)/.98 var(--font-display); letter-spacing:-.03em; text-wrap:balance }
+.stage-title::before{ content:"FIG. 01 | A ESCADA"; display:block; margin-bottom:.9rem; font:400 .75rem/1 var(--font-label); letter-spacing:.14em; color:var(--ink-2) }
 .stage-title em{ font-style:italic; color:var(--accent) }
 
 /* Treads: one column each, the tread line on top, the riser on the left. The ones still ahead
@@ -190,7 +192,7 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .tread-num{ font:italic 500 var(--num-size)/1 var(--font-display); color:var(--accent) }
 .tread-num--spacer{ visibility:hidden }
 /* Every label reserves the same number row, including Início and Sua vez. */
-.tread-name{ font:700 var(--name-size)/1.1 var(--font-sans); letter-spacing:.04em; text-transform:uppercase; overflow-wrap:anywhere }
+.tread-name{ font:400 var(--name-size)/1.1 var(--font-label); letter-spacing:.02em; text-transform:uppercase; overflow-wrap:anywhere }
 .tread[aria-selected="true"] .tread-name{ color:var(--accent) }
 
 /* Someone: the dot in the accent colour, hopping from tread to tread. */
@@ -222,8 +224,8 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .js .panel:not(.is-active){ display:none }
 @media (prefers-reduced-motion:no-preference){ .js .panel.is-active{ animation:panel-in .35s var(--ease) both } }
 @keyframes panel-in{ from{ opacity:0; transform:translateY(10px) } }
-.panel-kicker{ font:700 var(--t-label)/1.3 var(--font-sans); letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
-.panel-title{ margin-top:clamp(.3rem, 1.1 * var(--cqh), .8rem); font:500 clamp(2rem, 5.6 * var(--cqh), 3.6rem)/1 var(--font-display); letter-spacing:-.025em; text-wrap:balance }
+.panel-kicker{ font:400 .75rem/1.3 var(--font-label); letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+.panel-title{ margin-top:clamp(.3rem, 1.1 * var(--cqh), .8rem); font:italic 500 clamp(2rem, 5.6 * var(--cqh), 3.6rem)/.98 var(--font-display); letter-spacing:-.03em; text-wrap:balance }
 .panel-title em{ font-style:italic; color:var(--accent) }
 .panel-text{ margin-top:clamp(.5rem, 1.5 * var(--cqh), 1rem); max-width:34em; font-size:clamp(1.0625rem, 2.6 * var(--cqh), 1.55rem); line-height:1.4 }
 .panel > :first-child{ margin-top:0 }
@@ -352,17 +354,15 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 
 /* The end of the home (F38): one line on what the staircase is, and what to do from here. */
 .fecho{ max-width:var(--page); margin-left:auto; margin-right:auto; padding:0 var(--gutter) var(--space-12) }
-.fecho-inner{ display:grid; gap:var(--space-4); padding-top:var(--space-4); border-top:3px double var(--ink) }
-.fecho-line{ max-width:40rem; font:400 clamp(1.125rem, 1.05rem + .35vw, 1.375rem)/1.45 var(--font-serif) }
+.fecho-inner{ display:grid; justify-items:center; gap:var(--space-6); padding-top:var(--space-8); border-top:1px solid var(--line-strong); text-align:center }
+.fecho-line{ max-width:40rem; font:450 clamp(1.22rem, 1.1rem + .5vw, 1.5rem)/1.45 var(--font-serif); letter-spacing:-.01em; text-wrap:balance }
 .fecho-line em{ color:var(--ink-2) }
-.fecho-actions{ display:flex; flex-wrap:wrap; gap:var(--space-3) }
+.fecho-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-3) }
 /* On a phone: the share button on its own line, the two doors side by side under it. */
 @media (max-width:599px){
   .fecho-actions{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)) }
-  .fecho-actions [data-share]{ grid-column:1 / -1; justify-self:start }
-  .fecho-actions .btn{ padding:.6rem .7rem; font-size:.9375rem }
+  .fecho-actions [data-share]{ grid-column:1 / -1; justify-self:center }
 }
-@media (min-width:960px){ .fecho-inner{ grid-template-columns:minmax(0, 1fr) auto; align-items:center; column-gap:var(--space-8) } }
 
 /* ---------- Construir junto: the door to the builder cadernos (F29) ---------- */
 .doors{ display:grid; margin-top:var(--space-8); border-top:2px solid var(--ink) }
@@ -490,7 +490,6 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
   border:2px solid currentColor; border-radius:50%; background:var(--paper); font:700 .8125rem/1 var(--font-sans);
   transition:background .2s, color .2s, border-color .2s;
 }
-.chapter--night .chain-node{ background:var(--night) }
 .chain-entry.is-ok .chain-node{ background:var(--status-live); border-color:var(--status-live); color:var(--paper) }
 .chain-entry.is-broken .chain-node{ background:var(--status-bottleneck); border-color:var(--status-bottleneck); color:var(--paper) }
 .chain-entry.is-unchecked .chain-node{ border-style:dashed }
@@ -505,14 +504,11 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .chain-facts:empty{ display:none }
 .chain-facts span{ display:inline-flex; align-items:center; gap:.3rem }
 .chain-facts a{ display:inline-flex; align-items:center; gap:.25rem; font-weight:700; color:var(--ink) }
-.chapter--night .chain-facts a{ color:var(--night-ink) }
 .chain-facts .icon{ width:1em; height:1em }
 .chain-amount{ font:600 1.125rem/1 var(--font-serif); color:var(--ink) }
-.chapter--night .chain-amount{ color:var(--night-ink) }
 .chain-corrected{ color:var(--status-bottleneck) }
 .chain-seal{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; margin-top:var(--space-3); font:400 .8125rem/1.4 var(--font-sans); color:var(--ink-2) }
 .chain-seal code{ font-weight:700; color:var(--ink); letter-spacing:.04em }
-.chapter--night .chain-seal code{ color:var(--night-ink) }
 .chain-seal .icon{ width:1em; height:1em }
 .chain-full summary{ cursor:pointer; text-decoration:underline; text-underline-offset:.18em }
 .chain-full dl{ margin-top:var(--space-2); display:grid; gap:.15rem; font-family:var(--font-mono); font-size:.75rem; overflow-wrap:anywhere }
@@ -527,8 +523,6 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .verify-head .btn{ justify-self:start; min-width:12rem }
 /* On the night panel Conferir is the ink button turned over (F38): paper on ink, like every other
    main button, instead of a light blue of its own. */
-.chapter--night .verify-head .btn{ background:var(--night-ink); border-color:var(--night-ink); color:var(--night) }
-.chapter--night .verify-head .btn:hover{ background:transparent; border-color:var(--night-ink); color:var(--night-ink) }
 .verify-where{ font:400 var(--t-small)/1.5 var(--font-sans); color:var(--ink-2) }
 .verify-where a{ font-weight:700; color:inherit }
 .verify-progress{ height:4px; margin-top:var(--space-4); background:var(--rule) }
@@ -539,8 +533,6 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .verify-detail{ margin-top:.3rem; color:var(--ink-2) }
 .verify-result[data-state="ok"] .icon{ color:var(--status-ok-icon) }
 .verify-result[data-state="broken"] .icon{ color:var(--status-broken-icon) }
-.chapter--night .verify-result[data-state="ok"] .icon{ color:var(--night-ok-icon) }
-.chapter--night .verify-result[data-state="broken"] .icon{ color:var(--night-broken-icon) }
 
 .conferir-esta{
   display:inline-flex; align-items:center; justify-self:start; min-height:44px; margin-top:.15rem; padding:.35rem 0;
@@ -636,16 +628,16 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 
 /* ---------- Footer ---------- */
 .site-footer{ background:var(--ink); color:var(--paper) }
-.footer-inner{ max-width:var(--page); margin:auto; padding:var(--space-12) var(--gutter) var(--space-8); font:400 var(--t-small)/1.55 var(--font-sans) }
+.footer-inner{ max-width:var(--page); margin:auto; padding:var(--space-12) var(--gutter) var(--space-8); font:400 .9375rem/1.55 var(--font-serif) }
 .footer-brand{ display:flex; align-items:center; gap:.6rem; font:500 2.5rem/1 var(--font-display) }
 .footer-brand .logo-mark{ width:44px; height:37px; color:var(--paper) }
-.footer-motto{ margin-top:var(--space-2); font:italic 400 1.25rem/1.4 var(--font-serif); color:var(--inverse-muted) }
+.footer-motto{ margin-top:var(--space-2); font:italic 400 1.15rem/1.4 var(--font-serif); color:var(--inverse-muted) }
 .footer-columns{ display:grid; gap:var(--space-6); margin-top:var(--space-8); padding-top:var(--space-6); border-top:1px solid var(--inverse-rule) }
-.footer-columns h2{ margin-bottom:.4rem; font:700 .75rem/1.3 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; color:var(--inverse-accent) }
-.footer-columns a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700 }
+.footer-columns h2{ margin-bottom:.4rem; font:400 .6875rem/1.3 var(--font-label); letter-spacing:.14em; text-transform:uppercase; color:var(--inverse-accent) }
+.footer-columns a{ display:inline-flex; align-items:center; min-height:44px; font:400 .72rem/1.35 var(--font-label); letter-spacing:.06em; text-transform:uppercase }
 .footer-privacy{ max-width:46rem; margin-top:var(--space-6); color:var(--inverse-muted) }
 .site-footer a:hover{ color:var(--inverse-accent) }
-.footer-note{ margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px solid var(--inverse-rule); color:var(--inverse-muted) }
+.footer-note{ margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px solid var(--inverse-rule); color:var(--inverse-muted); font:400 .6875rem/1.5 var(--font-label); letter-spacing:.06em; text-transform:uppercase }
 @media (min-width:600px){ .footer-columns{ grid-template-columns:repeat(2, 1fr); gap:var(--space-8) } }
 @media (min-width:960px){ .footer-columns{ grid-template-columns:repeat(4, 1fr) } }
 
@@ -860,26 +852,12 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .plain-note{ margin-top:.5rem; font:400 .875rem/1.5 var(--font-sans); color:var(--ink-2) }
 .perguntas{ display:grid; gap:var(--space-4) }
 .perguntas h2{ font:600 1.35rem/1.25 var(--font-serif) }
-.pergunta-num{ color:var(--accent); font-family:var(--font-display); font-weight:500 }
 .perguntas p{ margin-top:.3rem; font-size:1.0625rem; line-height:1.45 }
 .plain-recent{ padding-top:var(--space-3); border-top:2px solid var(--ink) }
 .plain-h2{ font:500 clamp(1.6rem, 1.25rem + 1.1vw, 2.25rem)/1.1 var(--font-display); letter-spacing:-.015em }
 .kinds{ display:grid; gap:var(--space-4); margin-top:var(--space-4) }
 .kind{ display:grid; grid-template-columns:auto minmax(0, 1fr); column-gap:.75rem; align-content:start }
 .kind > .icon{ grid-row:span 3; width:1.7rem; height:1.7rem; margin-top:.05rem; color:var(--accent); stroke-width:1.8 }
-.kind-title{ font:600 1.25rem/1.25 var(--font-serif) }
-.kind-text{ margin-top:.15rem; font-size:1.0625rem; line-height:1.45 }
-.kind-state{ display:flex; align-items:center; gap:.45rem; margin-top:.45rem; font:700 .875rem/1.35 var(--font-sans); color:var(--ink-2) }
-.kind-state .icon{ width:1em; height:1em }
-.kind-state.is-live{ color:var(--status-live) }
-.live-dot{ flex-shrink:0; width:.6rem; height:.6rem; border-radius:50%; background:currentColor; box-shadow:0 0 0 3px color-mix(in srgb, currentColor 22%, transparent) }
-.plain-rule{ display:flex; gap:.55rem; align-items:flex-start; margin-top:var(--space-4); font:italic 400 1.125rem/1.4 var(--font-serif) }
-.plain-rule .icon{ width:1.3rem; height:1.3rem; margin-top:.1rem; color:var(--accent) }
-.trust-body{ display:grid; gap:var(--space-4); margin-top:var(--space-3) }
-.trust-text p{ font-size:1.0625rem; line-height:1.5 }
-.trust-text p + p{ margin-top:.55rem }
-.trust-text .trust-soon{ display:flex; gap:.45rem; font:400 .9375rem/1.45 var(--font-sans); color:var(--ink-2) }
-.trust-soon .icon{ width:1.05em; height:1.05em; margin-top:.15rem }
 .recent{ margin-top:var(--space-2) }
 .recent li{ display:grid; grid-template-columns:3.1rem minmax(0, 1fr); gap:.35rem .75rem; padding-top:.55rem; padding-bottom:.35rem; border-bottom:1px solid var(--rule) }
 .recent .conferir-esta{ grid-column:2 }
@@ -893,7 +871,6 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
   .kinds{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0 }
   .kind{ padding-right:1.5rem }
   .kind + .kind{ padding-left:1.5rem; border-left:1px solid var(--rule) }
-  .trust-body{ grid-template-columns:minmax(0, 1fr) minmax(16rem, 21rem); column-gap:var(--space-8) }
 }
 @media (min-width:960px){
   .plain{ padding-top:var(--space-6) }
@@ -914,7 +891,6 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 .lost h1{ font:500 var(--t-hero)/1 var(--font-display); letter-spacing:-.02em }
 .lost .highlight{ font-style:italic; color:var(--accent) }
 .lost .lead{ margin-top:var(--space-4); font-size:var(--t-deck) }
-.btn--primary{ background:var(--ink); color:var(--paper) }
 .stairs{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); align-items:end; gap:0; height:16rem }
 .stairs li{ min-width:0; height:calc(var(--n) * 20%); border-top:2.5px solid var(--ink); border-left:2.5px solid var(--ink) }
 .stairs .step{ display:flex; flex-direction:column; gap:.3rem; padding:.5rem; font:700 .8125rem/1.2 var(--font-sans) }
@@ -960,7 +936,6 @@ body:has(.front){ --content:1120px; --page:calc(var(--content) + 2 * var(--gutte
 /* ---------- Perguntas e contato (F40) ---------- */
 .contato{ margin-top:var(--space-12); padding-top:var(--space-6); border-top:2px solid var(--ink) }
 .contato-title{ margin-top:.45rem; font:500 clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem)/1.05 var(--font-display); letter-spacing:-.02em }
-.contato-role{ margin-top:.3rem; margin-bottom:var(--space-3); font:400 var(--t-small)/1.4 var(--font-sans); color:var(--ink-2) }
 .contato-ways{ display:grid; gap:0; margin-top:var(--space-3) }
 .contato-ways li{ display:grid; grid-template-columns:1.4rem auto 1fr; align-items:baseline; gap:.3rem .6rem; padding-top:.55rem; padding-bottom:.55rem; border-bottom:1px dotted var(--rule) }
 .contato-ways .icon{ width:1.1rem; height:1.1rem; align-self:center; color:var(--accent) }
